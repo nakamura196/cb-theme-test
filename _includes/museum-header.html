@@ -1,0 +1,11 @@
+{% comment %}
+
+    Museum theme: the top of every page, in place of CB-CSV's two lines
+    {% include collection-banner.html %} and {% include collection-nav.html %} in "_layouts/default.html".
+
+    The menu bar ("_includes/museum-nav.html") comes first, then the title banner.
+    The banner is CB-CSV's own "_includes/collection-banner.html", unchanged.
+
+{%- endcomment -%}
+{% include museum-nav.html %}
+{% include collection-banner.html %}
