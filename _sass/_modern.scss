@@ -4,13 +4,14 @@
     Loaded after _museum.scss and works through the same --museum-* variables,
     so every component styled there follows the palette chosen here.
 
-    - `theme-style: modern` in _data/theme.yml (<html data-style="modern">):
+    - <html data-style="modern"> (always set by _includes/head/color-mode.html):
       white and navy, sans-serif bold headings, the site name, menu, search and
       switches on one row, wider pages, thumbnails on rounded grey tiles.
-      `theme-style: museum` keeps the warm paper look with the title banner.
+      The theme has this one look since 0.2.0; the warm paper rules in
+      _museum.scss are the base it overrides.
     - `color-mode-toggle: true`: <html data-bs-theme="dark"> (set by
-      _includes/head/color-mode.html) switches either style to its dark palette.
-    - Item pages (both styles): the viewer fills the window height.
+      _includes/head/color-mode.html) switches to the dark palette.
+    - Item pages: the viewer fills the window height.
 */
 
 /* ========== modern palette ========== */
@@ -92,6 +93,13 @@ a:hover { color: var(--museum-accent-dark); }
     }
     .text-primary { color: var(--museum-accent) !important; }
     .bg-primary { background-color: var(--museum-accent) !important; }
+    /* _theme-colors.scss compiles btn-outline-dark/primary with config-theme-colors.csv
+       (dark: "Item Info" next to the title vanished; modern: subject and location buttons were brown on navy) */
+    .btn-outline-dark, .btn-outline-primary {
+        color: var(--bs-btn-color);
+        border-color: var(--bs-btn-border-color);
+        &:hover, &:focus-visible, &:active { color: var(--bs-btn-hover-color); background-color: var(--bs-btn-hover-bg); border-color: var(--bs-btn-hover-border-color); }
+    }
 }
 
 /* ========== dark mode: colours fixed in templates and libraries ========== */
@@ -101,7 +109,11 @@ a:hover { color: var(--museum-accent-dark); }
     /* the banner logo (CB-CSV's default is a black image): put it on a light plate */
     #title + div .btn:has(img) { padding: 0; border-color: transparent; }
     #title + div .btn img { background: #f4f1ea; padding: 0.4rem 0.6rem; border-radius: 4px; }
-    .bg-white { background-color: var(--museum-surface) !important; }
+    /* bg-light: the credits block on the about page (_includes/cb/credits.html) */
+    .bg-white, .bg-light { background-color: var(--museum-surface) !important; }
+    /* _pages.scss colours the about page's table of contents with text-color and !important */
+    #about-toc-list a { color: var(--museum-muted) !important; }
+    #about-toc-list a:hover { color: var(--museum-accent) !important; }
     .dropdown-menu { --bs-dropdown-link-active-color: var(--museum-on-accent); }
     .pagination { --bs-pagination-active-color: var(--museum-on-accent); }
     #activeFilters .btn:not([onclick*="add"]) { color: var(--museum-on-accent); }
@@ -203,9 +215,15 @@ a:hover { color: var(--museum-accent-dark); }
     [data-style="modern"] #about-wrapper { max-width: 1520px; }
 }
 
-/* browse: more, smaller tiles on wide screens (the browse script writes col-lg-4) */
-@media (min-width: 1200px) { [data-style="modern"] #browseItems .item { flex: 0 0 25%; max-width: 25%; } }
-@media (min-width: 1600px) { [data-style="modern"] #browseItems .item { flex: 0 0 20%; max-width: 20%; } }
+/* browse & search: more, smaller tiles on wide screens in grid mode */
+@media (min-width: 1200px) {
+    [data-style="modern"] #browseItems .item { flex: 0 0 25%; max-width: 25%; }
+    [data-style="modern"]:not([data-view="list"]) #searchResults > ul.list-unstyled { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1600px) {
+    [data-style="modern"] #browseItems .item { flex: 0 0 20%; max-width: 20%; }
+    [data-style="modern"]:not([data-view="list"]) #searchResults > ul.list-unstyled { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 
 /* ========== modern: hero and footer ========== */
 [data-style="modern"] #home-banner { min-height: min(56vh, 560px); }
